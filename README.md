@@ -95,6 +95,7 @@ However, this injection method might be detected by VAC as gdb is visible under 
 In a configuration file `default.cfg` inside `%appdata%\OsirisCS2\configs` directory on Windows and `$HOME/OsirisCS2/configs` on Linux.
 
 ## License
+dll build
 
 > Copyright (c) 2018-2026 Daniel Krupiński
 
