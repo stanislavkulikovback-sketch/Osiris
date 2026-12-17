@@ -1,4 +1,4 @@
-name: Windows
+name: Windows CSGO x86
 
 on: [push, workflow_dispatch]
 
@@ -6,15 +6,26 @@ jobs:
   build:
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout full history
+        uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           submodules: recursive
-      - uses: microsoft/setup-msbuild@v2
-      - name: Build
+
+      - name: Switch to last CS:GO commit
         shell: cmd
-        run: msbuild Osiris.sln /p:Platform=x86 /p:Configuration=Release
+        run: |
+          for /f "delims=" %%i in ('git log --grep="Osiris for Counter-Strike 2" --format^=%%H -n 1') do git checkout %%i~1
+          git submodule update --init --recursive
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build x86 Release
+        shell: cmd
+        run: msbuild Osiris.sln /p:Platform=x86 /p:Configuration=Release /p:PlatformToolset=v143
+
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
-          name: Osiris-Release-x86
+          name: Osiris-CSGO-x86
           path: "**/Release/*.dll"
